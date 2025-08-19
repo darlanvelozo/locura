@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link id="favicon" rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/icon-Cl7mv5gf.png') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Vaquinha Isabela</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/leaflet.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/checkout.css') }}">
+    
+    <!-- QR Code Library - Carregar no head -->
+    <script src="{{ url_for('static', filename='js/qrcode.min.js') }}"></script>
+</head>
+
+<body>
+    <div class="container-checkout">
+        <div class="content-header-checkout">
+            <div class="logo">
+                <img src="https://wxufhqbbfzeqredinyjd.supabase.co/storage/v1/object/public/productsimage/1753459752345-Vakinha-logo.png.webp" 
+                     alt="Vakinha Online" class="logocheckout" style="width: 130px; margin-top: 20px;">
+            </div>
+           
+            
+            <h1 class="titulocheckout">Ajude Isabela nessa jornada tão difícil</h1>
+            <div class="id-number">ID: {{ checkout_data.campaign_id if checkout_data else '473401' }}</div>
+            
+            <form id="checkout-form" method="POST" action="{{ url_for('process_payment') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                
+                <div class="value-input">
+                    <div class="currency-prefix">R$</div>
+                    <input type="tel" class="value-field" value="{{ checkout_data.preset_amount + ',00' if checkout_data.preset_amount != '0' else '0,00' }}" id="donation-amount" 
+                           name="amount" required min="20" step="0.01">
+                </div>
+                
+                <div class="error-message" id="error-message" style="display: none;">
+                    Valor mínimo da doação é de R$ 20,00
+                </div>
+                
+                <div class="section-title">Forma de pagamento</div>
+                <div class="payment-methods">
+                    <div class="payment-option pix" style="background-color: rgb(4, 230, 100); border: 1px solid rgb(4, 230, 100);">
+                        <span class="radio-button"></span>
+                        <span>Pix</span>
+                        <input type="radio" name="payment_method" value="pix" checked style="display: none;">
+                    </div>
+                </div>
+                
+                <div class="section-title">Turbine sua doação</div>
+                <div class="charity-options">
+                    <div class="charity-item" data-value="10">
+                        <div class="charity-icon">
+                            <img src="https://wxufhqbbfzeqredinyjd.supabase.co/storage/v1/object/public/productsimage/1753459903279-car1.webp" 
+                                 alt="Auxílio transporte">
+                        </div>
+                        <div class="charity-name">Auxílio transporte</div>
+                        <div class="charity-price">R$ 10,00</div>
+                    </div>
+                    
+                    <div class="charity-item" data-value="10">
+                        <div class="charity-icon">
+                            <img src="https://wxufhqbbfzeqredinyjd.supabase.co/storage/v1/object/public/productsimage/1753460037107-Item_Prato_R%3Fstico_de_Qingce.webp" 
+                                 alt="Auxílio de refeições">
+                        </div>
+                        <div class="charity-name">Auxílio de refeições</div>
+                        <div class="charity-price">R$ 10,00</div>
+                    </div>
+                    
+                    <div class="charity-item" data-value="80">
+                        <div class="charity-icon">
+                            <img src="https://wxufhqbbfzeqredinyjd.supabase.co/storage/v1/object/public/productsimage/1753460930897-cesta-modelo1.png" 
+                                 alt="Auxílio cesta básica mensal">
+                        </div>
+                        <div class="charity-name">Auxílio cesta básica mensal</div>
+                        <div class="charity-price">R$ 80,00</div>
+                    </div>
+                </div>
+                
+                <div class="summary">
+                    <div class="summary-item">
+                        <span class="txtsummary">Contribuição:</span>
+                        <span class="txtsummaryvlr" id="contribution-value">R$ 0,00</span>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="summary-item">
+                        <span class="txtsummary">Total:</span>
+                        <span class="txtsummaryvlr" id="total-value">R$ 0,00</span>
+                    </div>
+                </div>
+                
+                <button type="submit" class="contribute-button" 
+                        style="background-color: rgb(4, 230, 100);" 
+                        id="submit-button" disabled>
+                    Contribuir
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <section class="Toastify" aria-live="polite" aria-atomic="false" aria-relevant="additions text" aria-label="Notifications Alt+T"></section>
+
+    <script src="{{ url_for('static', filename='js/checkout.js') }}"></script>
+</body>
+</html>
